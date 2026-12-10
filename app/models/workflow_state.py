@@ -20,7 +20,7 @@ class WorkflowState(SQLModel, table=True):
     workflow_state_name: str
     style: WorkflowStateStyle | None  = Field(default=None)
     workflow_id: uuid.UUID | None = Field(default=None, index=True, foreign_key="workflow.id")
-    workflow: Workflow | None = Relationship(back_populates="workflow_states")
+    # workflow: Workflow | None = Relationship(back_populates="workflow_states")
     owner_id: uuid.UUID | None = Field(default=None, index=True, foreign_key="user.id")
     created_by: Optional["User"] = Relationship(sa_relationship_kwargs={"foreign_keys": "[WorkflowState.owner_id]"})
     created_at: datetime | None  = Field(default_factory=datetime.now)

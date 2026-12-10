@@ -12,6 +12,10 @@ from ..models import Employee, User, File as FileUpload, Attendance, AttendanceR
     HRSettings, UserRole, UserPermission, Department
 from ..utils import FilterParams, get_current_user, get_datetime, upload_file, getdate, add_to_date
 import sqlalchemy
+from ..email import sendmail
+from ..config import get_settings
+
+settings = get_settings()
 
 class EmployeeFilterParams(FilterParams):
     organization_id: UUID
@@ -1424,6 +1428,29 @@ def create_employee_user(employee, current_user, db):
     else:
         if not employee_role in user.roles:
             user.roles.append(employee_role)
+
+    try:
+        login_url = f"{settings.app_url}/auth/login"
+        email_args = {
+            "app_name": "Trakla",
+            "organization_name": current_user.organization.organization_name,
+            "invitee_name": full_name,
+            "inviter_name": current_user.full_name,
+            "invite_url": f"{settings.app_url}/auth/password-reset?user_id={employee.email}",
+            "login_url": login_url,
+            "expires_in": "48 hours",
+            "company_address": current_user.organization.address or "",
+        }
+        sendmail(
+            recipients=employee.email,
+            subject=f"You're invited to join {current_user.organization.organization_name}",
+            template="user_invite",
+            args=email_args,
+            delayed=False
+        )
+    except Exception as e:
+        pass
+    
     db.add(user)
 
 @router.post("/employee", status_code=status.HTTP_201_CREATED)

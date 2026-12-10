@@ -8,8 +8,8 @@ import random
 from contextlib import asynccontextmanager
 from fastapi.middleware.cors import CORSMiddleware
 from .config import get_settings
-from .routers import customer_groups, customers, maintenance_schedules, order_items, organizations, service_requests, users, vendor_groups, work_orders
-from .routers import contacts, asset_types, analytics, vendors, technicians, roles, departments, budgets, files, hr
+from .routers import customer_groups, customers, email_templates, maintenance_schedules, order_items, organizations, service_requests, users, vendor_groups, work_orders
+from .routers import contacts, asset_types, analytics, vendors, technicians, roles, departments, budgets, files, hr, workflows, email_templates, payment_requests, request_for_quotations, quotations
 
 from .db import create_db_and_tables
 
@@ -59,6 +59,11 @@ app.include_router(analytics.router)
 app.include_router(budgets.router)
 app.include_router(files.router)
 app.include_router(hr.router)
+app.include_router(workflows.router)
+app.include_router(email_templates.router)
+app.include_router(payment_requests.router)
+app.include_router(request_for_quotations.router)
+app.include_router(quotations.router)
 
 
 ############## Mock Endpoints ##################

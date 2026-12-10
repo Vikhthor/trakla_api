@@ -77,12 +77,12 @@ async def get_organizations(
     return resp_data
 
 @router.post("/", status_code=status.HTTP_201_CREATED)
-async def create_customer(
+async def create_organization(
     organization: OrganizationModel, 
     db: Annotated[Session, Depends(get_db)]
 ) -> Organization:
     """
-       Create new customer
+       Create new organization
     """
     organization = Organization(
         organization_name = organization.organization_name,

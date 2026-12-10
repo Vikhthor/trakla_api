@@ -6,7 +6,8 @@ import uuid
 
 class UserRoles(SQLModel, table=True):
     __tablename__ = "user_roles"
-    user_id: uuid.UUID | None = Field(default=None, foreign_key="user.id", primary_key=True)
+    user_id: uuid.UUID | None = Field(default=None, foreign_key="user.id", primary_key=True, nullable=True)
+    workflow_transition_id: uuid.UUID | None = Field(default=None, foreign_key="workflow_transition.id", primary_key=True, nullable=True)
     role_id: uuid.UUID | None = Field(default=None, foreign_key="user_role.id", primary_key=True)
     # user: "User" = Relationship(back_populates="roles")
     # role: "UserRole" = Relationship(back_populates="users")

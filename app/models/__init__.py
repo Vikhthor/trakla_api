@@ -37,3 +37,8 @@ from .hr_settings import HRSettings
 from .leave_application import LeaveApplication
 from .leave_type import LeaveType
 from .shift_assignment import ShiftAssignment
+from .email_template import EmailTemplate
+from .payment_request import PaymentRequest
+from .request_for_quotation import RequestForQuotation
+from .rfq_vendors import RFQVendors
+from .quotation import Quotation

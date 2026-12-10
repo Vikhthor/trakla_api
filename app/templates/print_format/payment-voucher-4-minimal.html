@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Voucher – Minimal</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0;background:#e5e7eb;-webkit-print-color-adjust:exact;print-color-adjust:exact}.page{width:210mm;min-height:297mm;margin:10mm auto;padding:14mm 16mm;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15)}@media print{html,body{background:#fff}.page{margin:0;box-shadow:none}}@media(max-width:800px){.page{width:100%;min-height:100vh;margin:0;padding:18px 14px}}
+body{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;color:#2b2a26}
+.top{display:flex;justify-content:space-between;align-items:stretch;gap:8mm;margin-bottom:10mm}
+.co b{font-size:15pt}.co p{margin:1.5mm 0 0;font-size:9.5pt;color:#6b675c;line-height:1.5}
+.ttl{background:#ece9dc;color:#55553a;font-size:19pt;font-weight:700;padding:5mm 8mm;display:flex;align-items:center;text-align:right;line-height:1.15}
+.sec{margin-bottom:8mm}
+.strip{background:#ece9dc;font-weight:700;font-size:10pt;padding:2mm 3mm;margin-bottom:1mm;color:#3f3f2c}
+.kv{display:grid;grid-template-columns:36mm 1fr;border-bottom:1px solid #b9b5a4;padding:4mm 3mm 2mm;font-size:9.5pt;min-height:11mm}
+.kv.tall{min-height:22mm}
+.kv b{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;column-gap:10mm}
+.three{display:grid;grid-template-columns:repeat(3,1fr);column-gap:6mm}
+.three .strip{background:#f6f4ec;font-size:9pt;line-height:1.3;min-height:11mm}
+.three .kv{grid-template-columns:14mm 1fr;min-height:13mm}
+@media(max-width:800px){.two,.three{grid-template-columns:1fr}.top{flex-direction:column}}
+</style></head><body><main class="page">
+<header class="top">
+  <div class="co"><b>EDGE FM Ltd.</b><p>6, Broad Street, Lagos</p></div>
+  <div class="ttl">Payment<br>Voucher</div>
+</header>
+
+<section class="sec">
+  <div class="strip">Requested By</div>
+  <div class="two">
+    <div><div class="kv"><b>Name</b><span></span></div><div class="kv"><b>Location/Site</b><span></span></div></div>
+    <div><div class="kv"><b>Date</b><span></span></div><div class="kv"><b>Sign</b><span></span></div></div>
+  </div>
+  <div class="kv tall"><b>Purpose of Payment</b><span></span></div>
+</section>
+
+<section class="sec">
+  <div class="strip">Beneficiary Details</div>
+  <div class="kv"><b>Name of Account</b><span></span></div>
+  <div class="kv"><b>Name of Bank</b><span></span></div>
+  <div class="kv"><b>Account Details</b><span></span></div>
+  <div class="kv"><b>Amount</b><span></span></div>
+  <div class="kv tall"><b>Amount in Words</b><span></span></div>
+</section>
+
+<section class="sec">
+  <div class="strip">Approval Workflow</div>
+  <div class="three">
+    <div><div class="strip">Reviewed by</div><div class="kv"><b>Name</b><span></span></div><div class="kv"><b>Sign</b><span></span></div><div class="kv"><b>Date</b><span></span></div></div>
+    <div><div class="strip">Reviewed &amp; Approved by Finance Manager</div><div class="kv"><b>Name</b><span></span></div><div class="kv"><b>Sign</b><span></span></div><div class="kv"><b>Date</b><span></span></div></div>
+    <div><div class="strip">Approved by MD</div><div class="kv"><b>Name</b><span></span></div><div class="kv"><b>Sign</b><span></span></div><div class="kv"><b>Date</b><span></span></div></div>
+  </div>
+</section>
+</main></body></html>

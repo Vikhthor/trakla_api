@@ -95,7 +95,10 @@ PERMISSION_RESOURCES = [
     "Leave Application",
     "Department",
     "HR Settings",
-    "Organization"
+    "Organization",
+    "Payment Request",
+    "Quotation",
+    "Request for Quotation"
 ]
 
 def get_user_permissions(user: User):
@@ -630,6 +633,65 @@ def cint(s: NumericType | str | None, default: int = 0) -> int:
             return int(float(s))
         except Exception:
             return default
+
+def parse_float_and_unit(input_text, default_unit="px"):
+	if isinstance(input_text, int | float):
+		return {"value": input_text, "unit": default_unit}
+	if not isinstance(input_text, str):
+		return
+
+	number = float(re.search(r"[+-]?([0-9]*[.])?[0-9]+", input_text).group())
+	valid_units = [r"px", r"mm", r"cm", r"in"]
+	unit = [match.group() for rx in valid_units if (match := re.search(rx, input_text))]
+
+	return {"value": number, "unit": unit[0] if len(unit) == 1 else default_unit}
+
+def convert_uom(
+	number: float,
+	from_uom: Literal["px", "mm", "cm", "in"] = "px",
+	to_uom: Literal["px", "mm", "cm", "in"] = "px",
+	only_number: bool = False,
+) -> float:
+	unit_values = {
+		"px": 1,
+		"mm": 3.7795275591,
+		"cm": 37.795275591,
+		"in": 96,
+	}
+	from_px = (
+		{
+			"to_px": 1,
+			"to_mm": unit_values["px"] / unit_values["mm"],
+			"to_cm": unit_values["px"] / unit_values["cm"],
+			"to_in": unit_values["px"] / unit_values["in"],
+		},
+	)
+	from_mm = (
+		{
+			"to_mm": 1,
+			"to_px": unit_values["mm"] / unit_values["px"],
+			"to_cm": unit_values["mm"] / unit_values["cm"],
+			"to_in": unit_values["mm"] / unit_values["in"],
+		},
+	)
+	from_cm = (
+		{
+			"to_cm": 1,
+			"to_px": unit_values["cm"] / unit_values["px"],
+			"to_mm": unit_values["cm"] / unit_values["mm"],
+			"to_in": unit_values["cm"] / unit_values["in"],
+		},
+	)
+	from_in = {
+		"to_in": 1,
+		"to_px": unit_values["in"] / unit_values["px"],
+		"to_mm": unit_values["in"] / unit_values["mm"],
+		"to_cm": unit_values["in"] / unit_values["cm"],
+	}
+	converstion_factor = ({"from_px": from_px, "from_mm": from_mm, "from_cm": from_cm, "from_in": from_in},)
+	if only_number:
+		return round(number * converstion_factor[0][f"from_{from_uom}"][0][f"to_{to_uom}"], 3)
+	return f"{round(number * converstion_factor[0][f'from_{from_uom}'][0][f'to_{to_uom}'], 3)}{to_uom}"
 
 def as_unicode(text, encoding: str = "utf-8") -> str:
     """Convert to unicode if required."""
