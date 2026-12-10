@@ -512,13 +512,14 @@ async def update_user(
 
     if not is_admin:
         admin_role = get_admin_role(current_user.organization_id, current_user, db)
-        admin_user_exists = db.exec(select(User)\
-            .join(UserRoles)\
+        admin_user_exists = db.exec(
+            select(User)
+            .join(UserRoles, UserRoles.user_id == User.id)
             .where(
                 User.organization_id == current_user.organization_id,
-                UserRoles.user_id == User.id,
-                UserRole.id == admin_role.id
-            )).first()
+                UserRoles.role_id == admin_role.id,
+            )
+        ).first()
         if not admin_user_exists:
             raise HTTPException(status_code=403, detail="At least one Administrator user must exist")
 

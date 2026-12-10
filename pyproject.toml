@@ -34,6 +34,9 @@ dependencies = [
     "premailer>=3.10.0",
     "markdownify>=1.2.3",
     "pypdf>=6.20.1",
+    "filetype>=1.2.0",
+    "packaging>=26.4",
+    "pdfkit>=1.0.0",
 ]
 [dependency-groups]
 dev = [
